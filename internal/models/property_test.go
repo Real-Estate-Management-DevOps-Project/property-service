@@ -190,7 +190,6 @@ func TestPropertyMetrics(t *testing.T) {
 	t.Run("calculates price per square foot", func(t *testing.T) {
 		sizeSqft := 2000.0
 		price := 600000.0
-		pricePerSqft := price / sizeSqft
 
 		property := Property{
 			Title:    "Investment Property",
@@ -198,6 +197,7 @@ func TestPropertyMetrics(t *testing.T) {
 			Price:    &price,
 		}
 
+		pricePerSqft := *property.Price / *property.SizeSqft
 		expectedPricePerSqft := 300.0
 		if pricePerSqft != expectedPricePerSqft {
 			t.Errorf("Calculated price per sqft = %v, want %v", pricePerSqft, expectedPricePerSqft)
@@ -223,13 +223,14 @@ func TestPropertyMetrics(t *testing.T) {
 func TestPropertySizeConversion(t *testing.T) {
 	t.Run("converts square feet to square meters", func(t *testing.T) {
 		sizeSqft := 1000.0
-		// 1 sqft = 0.092903 sqm
-		sizeSqm := sizeSqft * 0.092903
 
 		property := Property{
 			Title:    "Size Conversion Test",
 			SizeSqft: &sizeSqft,
 		}
+
+		// 1 sqft = 0.092903 sqm
+		sizeSqm := *property.SizeSqft * 0.092903
 
 		expectedSizeSqm := 92.903
 		if sizeSqm < expectedSizeSqm-0.01 || sizeSqm > expectedSizeSqm+0.01 {
