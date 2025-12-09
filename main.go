@@ -17,7 +17,9 @@ func main() {
 	cfg := config.LoadConfig()
 
 	// Initialize database
-	database.InitDB(cfg)
+	if err := database.InitDB(cfg); err != nil {
+		log.Fatalf("failed to initialize database: %v", err)
+	}
 
 	// Create Fiber app
 	app := fiber.New(fiber.Config{
