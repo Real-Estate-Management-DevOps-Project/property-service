@@ -2,6 +2,7 @@ package service
 
 import (
 	"errors"
+	"log"
 	"math"
 	"property-service/internal/dto"
 	"property-service/internal/models"
@@ -76,7 +77,9 @@ func (s *PropertyService) CreateProperty(ownerID uuid.UUID, req *dto.CreatePrope
 
 	// Add amenities
 	if len(req.AmenityIDs) > 0 {
-		s.repo.AddAmenities(property.ID, req.AmenityIDs)
+		if err := s.repo.AddAmenities(property.ID, req.AmenityIDs); err != nil {
+			return nil, err
+		}
 	}
 
 	return s.repo.FindByID(property.ID)
@@ -89,7 +92,11 @@ func (s *PropertyService) GetPropertyByID(id uuid.UUID) (*models.Property, error
 	}
 
 	// Increment view count
-	go s.repo.IncrementViewCount(id)
+	go func() {
+		if err := s.repo.IncrementViewCount(id); err != nil {
+			log.Printf("failed to increment view count: %v", err)
+		}
+	}()
 
 	return property, nil
 }
