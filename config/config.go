@@ -33,7 +33,7 @@ func LoadConfig() *Config {
 	maxFileSize, _ := strconv.Atoi(getEnv("MAX_FILE_SIZE", "10485760"))
 
 	return &Config{
-		Port:              getEnv("PORT", "3001"),
+		Port:              getEnv("PORT", "3000"),
 		CORSOrigin:        getEnv("CORS_ORIGIN", "https://rs.nirmalsavinda.online"),
 		DBHost:            getEnv("DB_HOST", "localhost"),
 		DBUser:            getEnv("DB_USER", "postgres"),
