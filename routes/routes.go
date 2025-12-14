@@ -35,7 +35,6 @@ func SetupRoutes(app *fiber.App) {
 
 	// Public property routes
 	api.Get("/properties/search", propertyHandler.SearchProperties)
-	api.Get("/properties/:id", propertyHandler.GetProperty)
 	api.Get("/properties/:propertyId/units", unitHandler.GetUnits)
 
 	// Protected property routes
@@ -58,6 +57,9 @@ func SetupRoutes(app *fiber.App) {
 	properties.Put("/units/:id", unitHandler.UpdateUnit)
 	properties.Delete("/units/:id", unitHandler.DeleteUnit)
 	properties.Post("/units/:id/assign-tenant", unitHandler.AssignTenant)
+
+	// Public get property (after protected routes to avoid conflict with /my)
+	api.Get("/properties/:id", propertyHandler.GetProperty)
 
 	// Bulk import
 	imports := api.Group("/import", middleware.AuthMiddleware())
